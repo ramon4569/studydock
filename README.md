@@ -61,6 +61,32 @@ docker compose ps
 
 La primera vez, `ollama-init` descarga el modelo (unos 2 GB con `llama3.2:3b`); después queda guardado en el volumen `ollama`. Ollama necesita unos 8 GB de RAM; con menos, usa `OLLAMA_MODEL=llama3.2:1b` en `.env`.
 
+## Cómo se usa
+
+1. En **Apuntes**, escribe un título, pega tus apuntes y dale a **Guardar apuntes**.
+2. Se abre la página de esos apuntes. Ahí puedes:
+   - **Generar resumen**: la IA resume los apuntes. Mientras trabaja sale un indicador con los segundos que lleva.
+   - **Generar quiz**: eliges 3, 5 o 10 preguntas, las respondes y le das a **Corregir**. Las correctas salen en verde y tus fallos en rojo.
+3. En **Progreso** ves cuántos quizzes has hecho, tu promedio y el historial de intentos.
+
+Para probar sin Ollama, pon `AI_PROVIDER=mock` en `.env`: el resumen y el quiz salen simulados al momento.
+
+## Frontend
+
+HTML, CSS y JavaScript con módulos, sin frameworks ni compilación. nginx sirve `frontend/public/` y reenvía `/api` al backend.
+
+| Archivo | Qué hace |
+|---|---|
+| `js/app.js` | Arranque y navegación (`#/apuntes`, `#/documento/3`, `#/progreso`) |
+| `js/api.js` | Una función por cada ruta del [RFC-0006](docs/rfcs/0006-contrato-api-rest.md) |
+| `js/documents.js` | Pegar apuntes, lista y detalle |
+| `js/summary.js` | Ver y generar el resumen |
+| `js/quiz.js` | Generar, responder y corregir el quiz |
+| `js/progress.js` | Estadísticas e historial |
+| `js/loader.js` | Indicador de carga mientras responde la IA |
+
+Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El guion de la presentación está en [docs/demo.md](docs/demo.md).
+
 ## Ramas
 
 Cada uno trabaja en su rama (`feature/infra`, `feature/backend`, `feature/frontend`) y los cambios entran a `develop` por pull request. Los commits van con el formato `tipo(ámbito): descripción`.
@@ -103,4 +129,4 @@ El detalle de cada línea base y de los cambios aprobados (RFC → PR → versi�
 
 - Ramón E.: infraestructura, DevOps y CI/CD
 - Dubenny: backend e IA
-- Jonh: frontend y documentación
+- John: frontend y documentación
