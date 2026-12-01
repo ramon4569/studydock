@@ -7,13 +7,16 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   rfc-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: El PR debe nacer de un RFC aceptado
+        id: rfc
         env:
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
@@ -29,11 +32,35 @@ jobs:
             echo "::error::No existe docs/rfcs/${N}-*.md para $RFC"
             exit 1
           fi
+          TITULO=$(head -1 "$F" | sed 's/^# *//')
+          ESTADO=$(grep -m1 -E '^- Estado:' "$F" | sed 's/^- Estado: *//')
+          echo "rfc=$RFC" >> "$GITHUB_OUTPUT"
+          echo "file=$F" >> "$GITHUB_OUTPUT"
+          echo "titulo=$TITULO" >> "$GITHUB_OUTPUT"
+          echo "estado=$ESTADO" >> "$GITHUB_OUTPUT"
           case "$TITLE" in
-            docs\(rfc\)*) echo "PR de propuesta de $RFC ($F)"; exit 0 ;;
+            docs\(rfc\)*) echo "tipo=propuesta" >> "$GITHUB_OUTPUT"; echo "PR de propuesta de $RFC ($F)"; exit 0 ;;
           esac
+          echo "tipo=implementacion" >> "$GITHUB_OUTPUT"
           if ! grep -qE '^- Estado: (Aceptado|Implementado)' "$F"; then
             echo "::error::$RFC no está Aceptado. Primero se aprueba el RFC y después se implementa."
             exit 1
           fi
           echo "OK: este PR implementa $RFC ($F)"
+
+      - name: Enlace al RFC en el PR
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha }}/${{ steps.rfc.outputs.file }}
+          RFC: ${{ steps.rfc.outputs.rfc }}
+          TITULO: ${{ steps.rfc.outputs.titulo }}
+          ESTADO: ${{ steps.rfc.outputs.estado }}
+          TIPO: ${{ steps.rfc.outputs.tipo }}
+        run: |
+          if [ "$TIPO" = "propuesta" ]; then ROL="Este PR **propone** el RFC."; else ROL="Este PR **implementa** el RFC."; fi
+          MSG=$(printf '### 📄 %s\n\n%s\n\n| RFC | Estado |\n|---|---|\n| [%s](%s) | %s |\n\n<sub>Generado por rfc-check (RFC-0005). Se actualiza al editar el PR.</sub>' "$RFC" "$ROL" "$TITULO" "$URL" "$ESTADO")
+          printf '%s\n' "$MSG" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR" --edit-last --body "$MSG" 2>/dev/null || gh pr comment "$PR" --body "$MSG"
