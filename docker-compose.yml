@@ -44,8 +44,33 @@ services:
         condition: service_healthy
     networks: [studynet]
 
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks: [studynet]
+
+  # Descarga el modelo una sola vez (queda en el volumen ollama) y termina
+  ollama-init:
+    image: ollama/ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-llama3.2:3b}"]
+    restart: "no"
+    networks: [studynet]
+
 networks:
   studynet:
 
 volumes:
   pgdata:
+  ollama:
