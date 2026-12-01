@@ -1,5 +1,5 @@
 # RFC-0002: Proveedor de IA con Ollama y mock
-- Estado: En revisión
+- Estado: Aceptado (01/12/2026, aprobado en PR #10)
 - Autor: Dubenny (Persona B · Backend/IA)
 - Fecha: 2026-12-01
 - Revisores: Ramón E. (Persona A), Jonh (Persona C)
