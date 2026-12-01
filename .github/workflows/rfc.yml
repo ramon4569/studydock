@@ -50,6 +50,8 @@ jobs:
 
       - name: Enlace al RFC en el PR
         if: success()
+        # Los PR de Dependabot reciben un token de solo lectura (RFC-0007)
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
