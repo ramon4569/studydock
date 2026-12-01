@@ -2,6 +2,8 @@
 // Las vistas se cambian con el hash de la URL: #/apuntes, #/documento/3
 import { getHealth } from './api.js';
 import { renderDocumentForm, renderDocumentList, renderDocument } from './documents.js';
+import { renderSummary } from './summary.js';
+import { renderQuiz } from './quiz.js';
 
 const app = document.getElementById('app');
 const estado = document.getElementById('health-status');
@@ -26,7 +28,11 @@ export async function navigate() {
   });
 
   if (vista === 'documento' && id) {
-    await renderDocument(app, id);
+    const doc = await renderDocument(app, id);
+    if (doc) {
+      await renderSummary(app, doc.id);
+      await renderQuiz(app, doc.id);
+    }
   } else {
     renderDocumentForm(app);
     await renderDocumentList(app);
