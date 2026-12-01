@@ -1,9 +1,10 @@
 // Pagina principal y navegacion - Persona C
-// Las vistas se cambian con el hash de la URL: #/apuntes, #/documento/3
+// Las vistas se cambian con el hash de la URL: #/apuntes, #/documento/3, #/progreso
 import { getHealth } from './api.js';
 import { renderDocumentForm, renderDocumentList, renderDocument } from './documents.js';
 import { renderSummary } from './summary.js';
 import { renderQuiz } from './quiz.js';
+import { renderProgress } from './progress.js';
 
 const app = document.getElementById('app');
 const estado = document.getElementById('health-status');
@@ -33,6 +34,8 @@ export async function navigate() {
       await renderSummary(app, doc.id);
       await renderQuiz(app, doc.id);
     }
+  } else if (vista === 'progreso') {
+    await renderProgress(app);
   } else {
     renderDocumentForm(app);
     await renderDocumentList(app);
