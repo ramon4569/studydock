@@ -1,12 +1,18 @@
-// Proveedor simulado para tests y CI
-// Responsable: Persona B · Backend/IA · Semana 1
+// Proveedor simulado para tests y CI: determinista y sin red
 
-function summarize() {
-  // TODO
+async function summarize(text) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  const excerpt = words.slice(0, 20).join(' ');
+  return `Resumen simulado (${words.length} palabras): ${excerpt}`;
 }
 
-function generateQuiz() {
-  // TODO
+async function generateQuiz(text, count = 3) {
+  const total = Math.max(1, Math.min(Number(count) || 3, 10));
+  return Array.from({ length: total }, (_, i) => ({
+    question: `Pregunta simulada ${i + 1}`,
+    options: ['Opción A', 'Opción B', 'Opción C', 'Opción D'],
+    answer: i % 4,
+  }));
 }
 
 module.exports = { summarize, generateQuiz };
