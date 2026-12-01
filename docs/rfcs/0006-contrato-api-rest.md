@@ -1,5 +1,5 @@
 # RFC-0006: Contrato de la API REST del backend
-- Estado: En revisión
+- Estado: Aceptado (01/12/2026, aprobado en PR #10)
 - Autor: Dubenny (Persona B · Backend/IA)
 - Fecha: 2026-12-01
 - Revisores: Ramón E. (Persona A), Jonh (Persona C)
