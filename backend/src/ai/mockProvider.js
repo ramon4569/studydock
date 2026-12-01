@@ -15,4 +15,4 @@ async function generateQuiz(text, count = 3) {
   }));
 }
 
-module.exports = { summarize, generateQuiz };
+module.exports = { summarize, generateQuiz, model: 'mock' };
