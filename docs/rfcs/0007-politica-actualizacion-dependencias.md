@@ -1,5 +1,5 @@
 # RFC-0007: Política de actualización de dependencias
-- Estado: En revisión
+- Estado: Aceptado (01/12/2026, aprobado en PR #22)
 - Autor: Ramón E. (Persona A)
 - Fecha: 2026-12-01
 - Revisores: Dubenny (Persona B), Jonh (Persona C)
