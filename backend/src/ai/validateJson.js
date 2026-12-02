@@ -28,13 +28,18 @@ function validateSummary(raw) {
 
 // Acepta { "questions": [...] } o directamente la lista.
 // Devuelve [{ question, options[], answer }] normalizado.
-function validateQuiz(raw) {
+// Si se indica `expected`, exige al menos esa cantidad y recorta lo que sobre.
+function validateQuiz(raw, expected) {
   const data = parseJson(raw);
   const list = Array.isArray(data) ? data : data?.questions;
   if (!Array.isArray(list) || list.length === 0) {
     throw new InvalidAiOutput('Falta la lista "questions"');
   }
-  return list.map((q, i) => {
+  if (expected && list.length < expected) {
+    throw new InvalidAiOutput(`Se pidieron ${expected} preguntas y llegaron ${list.length}`);
+  }
+  const wanted = expected ? list.slice(0, expected) : list;
+  return wanted.map((q, i) => {
     const n = i + 1;
     if (typeof q?.question !== 'string' || !q.question.trim()) {
       throw new InvalidAiOutput(`Pregunta ${n}: falta el texto`);

@@ -65,4 +65,25 @@ describe('ollamaProvider', () => {
     global.fetch.mockRejectedValue(new TypeError('fetch failed'));
     await expect(ollama.isModelReady()).resolves.toBe(false);
   });
+
+  test('reintenta si llegan menos preguntas de las pedidas', async () => {
+    const una = { questions: [quiz.questions[0]] };
+    const dos = { questions: [quiz.questions[0], quiz.questions[0]] };
+    global.fetch.mockResolvedValueOnce(reply(una)).mockResolvedValueOnce(reply(dos));
+    await expect(ollama.generateQuiz('texto', 2)).resolves.toHaveLength(2);
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  test('devuelve las preguntas que haya si tras el reintento siguen faltando', async () => {
+    global.fetch.mockResolvedValue(reply({ questions: [quiz.questions[0]] }));
+    await expect(ollama.generateQuiz('texto', 5)).resolves.toHaveLength(1);
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  test('el prompt pide exactamente el número de preguntas', async () => {
+    global.fetch.mockResolvedValue(reply({ questions: [quiz.questions[0], quiz.questions[0], quiz.questions[0]] }));
+    await ollama.generateQuiz('texto', 3);
+    const body = JSON.parse(global.fetch.mock.calls[0][1].body);
+    expect(body.prompt).toContain('EXACTAMENTE 3 preguntas');
+  });
 });
