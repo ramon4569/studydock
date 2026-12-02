@@ -1,12 +1,132 @@
 # StudyDock
 
-Asistente de estudio con resúmenes y quizzes generados por IA local (Ollama).
+App web donde pegas tus apuntes y una IA local (Ollama) te hace un resumen y un quiz. Todo corre con Docker Compose.
+
+## Cómo correrlo
+
+Hace falta tener Docker y Git.
 
 ```bash
+git clone https://github.com/ramon4569/studydock.git
+cd studydock
 cp .env.example .env
 docker compose up --build
 ```
 
-Frontend: http://localhost:8080 · API: http://localhost:3000/health
+- Frontend: http://localhost:8080
+- Backend: http://localhost:3000/health
 
-> Responsable README: Persona C (S1 inicial, S2 técnico)
+Para apagarlo: `docker compose down`
+
+## Arquitectura
+
+Cinco contenedores en una red interna (`studynet`). Solo el frontend y el backend publican puertos.
+
+```mermaid
+flowchart LR
+    U(["Navegador"]) -->|":8080"| F
+
+    subgraph studynet["Red Docker: studynet"]
+        F["frontend<br/>nginx:alpine<br/>:8080"]
+        B["backend<br/>node:20-alpine<br/>:3000"]
+        D[("db<br/>postgres:16")]
+        O["ollama<br/>IA local<br/>:11434"]
+        I["ollama-init<br/>descarga el modelo"]
+    end
+
+    F -->|"/api"| B
+    B -->|"SQL"| D
+    B -->|"resumen y quiz"| O
+    I -.->|"ollama pull"| O
+
+    D --- V1[("volumen pgdata")]
+    O --- V2[("volumen ollama")]
+```
+
+## Servicios
+
+| Contenedor | Imagen | Puerto | Para qué | Healthcheck |
+|---|---|---|---|---|
+| **frontend** | nginx:alpine | 8080 (publicado) | Sirve la web y reenvía `/api` al backend | — |
+| **backend** | node:20-alpine | 3000 (publicado) | API REST: documentos, resumen, quiz, progreso | `GET /health` |
+| **db** | postgres:16 | interno | Apuntes, resúmenes, quizzes e intentos | `pg_isready` |
+| **ollama** | ollama/ollama | interno (11434) | Modelo de IA local, sin internet ni coste | `ollama list` |
+| **ollama-init** | ollama/ollama | — | Descarga el modelo (`OLLAMA_MODEL`) la primera vez y termina | — |
+
+Para ver el estado de todos los contenedores:
+
+```bash
+docker compose ps
+```
+
+La primera vez, `ollama-init` descarga el modelo (unos 2 GB con `llama3.2:3b`); después queda guardado en el volumen `ollama`. Ollama necesita unos 8 GB de RAM; con menos, usa `OLLAMA_MODEL=llama3.2:1b` en `.env`.
+
+## Cómo se usa
+
+1. En **Apuntes**, escribe un título, pega tus apuntes y dale a **Guardar apuntes**.
+2. Se abre la página de esos apuntes. Ahí puedes:
+   - **Generar resumen**: la IA resume los apuntes. Mientras trabaja sale un indicador con los segundos que lleva.
+   - **Generar quiz**: eliges 3, 5 o 10 preguntas, las respondes y le das a **Corregir**. Las correctas salen en verde y tus fallos en rojo.
+3. En **Progreso** ves cuántos quizzes has hecho, tu promedio y el historial de intentos.
+
+Para probar sin Ollama, pon `AI_PROVIDER=mock` en `.env`: el resumen y el quiz salen simulados al momento.
+
+## Frontend
+
+HTML, CSS y JavaScript con módulos, sin frameworks ni compilación. nginx sirve `frontend/public/` y reenvía `/api` al backend.
+
+| Archivo | Qué hace |
+|---|---|
+| `js/app.js` | Arranque y navegación (`#/apuntes`, `#/documento/3`, `#/progreso`) |
+| `js/api.js` | Una función por cada ruta del [RFC-0006](docs/rfcs/0006-contrato-api-rest.md) |
+| `js/documents.js` | Pegar apuntes, lista y detalle |
+| `js/summary.js` | Ver y generar el resumen |
+| `js/quiz.js` | Generar, responder y corregir el quiz |
+| `js/progress.js` | Estadísticas e historial |
+| `js/loader.js` | Indicador de carga mientras responde la IA |
+
+Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El guion de la presentación está en [docs/demo.md](docs/demo.md).
+
+## Ramas
+
+Cada uno trabaja en su rama (`feature/infra`, `feature/backend`, `feature/frontend`) y los cambios entran a `develop` por pull request. Los commits van con el formato `tipo(ámbito): descripción`.
+
+## Cambios: todo PR nace de un RFC
+
+Ningún código entra sin un RFC aprobado ([RFC-0005](docs/rfcs/0005-trazabilidad-pr-rfc-y-lineas-base.md)):
+
+1. Se propone el cambio en `docs/rfcs/NNNN-titulo.md` con un PR titulado `docs(rfc): RFC-NNNN …`.
+2. Con 2 aprobaciones el RFC pasa a `Aceptado` y se fusiona.
+3. Los PR de implementación llevan `[RFC-NNNN]` en el título e `Implementa: RFC-NNNN` en la descripción.
+4. El check `rfc-check` bloquea cualquier PR que no cite un RFC existente y aceptado.
+
+Los RFC están en [`docs/rfcs/`](docs/rfcs/).
+
+## Versiones y líneas base
+
+Una línea base es una versión aprobada y congelada en `main`. Solo cambia mediante un RFC aceptado, y cada una se marca con un tag.
+
+| Línea base | Versión | Contenido | Fecha | Estado |
+|---|---|---|---|---|
+| LB-0 | — (commit `4b4fead`) | Estructura inicial del proyecto | 25/11/2026 | Vigente |
+| LB-1 | `v0.1.0` | Entrega 1: repositorio y reglas, Docker Compose (db, backend, frontend), CI, página de estado. RFC 0001, 0003, 0004 y 0005 | 28/11/2026 | En preparación |
+| LB-2 | `v1.0.0` | Entrega 2: resumen y quiz con Ollama, historial y progreso, imágenes en GitHub Container Registry | 05/12/2026 | Planificada |
+
+Versionado semántico: `v0.x.y` durante el desarrollo y `v1.0.0` en la entrega final.
+
+Para crear una línea base: PR `develop → main` con 2 aprobaciones y el CI en verde, y después:
+
+```bash
+git switch main
+git pull
+git tag -a v0.1.0 -m "LB-1: Entrega 1"
+git push origin v0.1.0
+```
+
+El detalle de cada línea base y de los cambios aprobados (RFC → PR → versión) está en [`docs/configuracion/lineas-base.md`](docs/configuracion/lineas-base.md).
+
+## Equipo
+
+- Ramón E.: infraestructura, DevOps y CI/CD
+- Dubenny: backend e IA
+- John: frontend y documentación

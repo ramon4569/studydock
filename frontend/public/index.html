@@ -1,13 +1,32 @@
-<!-- Responsable: Persona C · Semana 1 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StudyDock</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main id="app"><!-- TODO --></main>
+  <header>
+    <h1>StudyDock</h1>
+    <nav>
+      <a href="#/apuntes">Apuntes</a>
+      <a href="#/progreso">Progreso</a>
+    </nav>
+    <span id="health-status" class="estado">● Comprobando...</span>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="loader" class="loader" hidden>
+    <div class="loader-caja">
+      <div class="spinner"></div>
+      <p class="loader-texto">Cargando...</p>
+      <p class="loader-tiempo">0 s</p>
+      <p class="detalle">La IA puede tardar hasta un minuto</p>
+    </div>
+  </div>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
