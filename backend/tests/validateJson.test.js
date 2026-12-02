@@ -34,4 +34,11 @@ describe('validateQuiz', () => {
   ])('rechaza %s', (name, data) => {
     expect(() => validateQuiz(JSON.stringify(data))).toThrow(InvalidAiOutput);
   });
+
+  test('exige el número de preguntas pedido', () => {
+    const tres = JSON.stringify({ questions: [q, q, q] });
+    expect(validateQuiz(tres, 3)).toHaveLength(3);
+    expect(validateQuiz(tres, 2)).toHaveLength(2);
+    expect(() => validateQuiz(tres, 5)).toThrow(InvalidAiOutput);
+  });
 });

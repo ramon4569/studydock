@@ -54,8 +54,27 @@ function summarize(text) {
   return generateValidated(summaryPrompt(text), validateSummary);
 }
 
-function generateQuiz(text, count = 5) {
-  return generateValidated(quizPrompt(text, count), validateQuiz);
+// Exige el número de preguntas pedido y reintenta una vez (RFC-0002).
+// Si tras el reintento siguen faltando preguntas válidas, devuelve las que haya:
+// es mejor un quiz más corto que un error.
+async function generateQuiz(text, count = 5) {
+  const prompt = quizPrompt(text, count);
+  let partial = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const raw = await generate(prompt);
+    try {
+      return validateQuiz(raw, count);
+    } catch (err) {
+      if (!(err instanceof InvalidAiOutput)) throw err;
+      try {
+        partial = validateQuiz(raw);
+      } catch {
+        // JSON inválido: se descarta este intento
+      }
+    }
+  }
+  if (partial) return partial;
+  throw new HttpError(502, 'La IA devolvió una respuesta inválida');
 }
 
 async function isModelReady() {
