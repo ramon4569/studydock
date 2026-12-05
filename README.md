@@ -89,7 +89,7 @@ Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El guion de la pre
 
 ## Ramas
 
-Cada uno trabaja en su rama (`feature/infra`, `feature/backend`, `feature/frontend`) y los cambios entran a `develop` por pull request. Los commits van con el formato `tipo(ámbito): descripción`.
+Cada uno trabaja en su rama (`feature/infra`, `feature/backend`, `feature/frontend`) y los cambios entran a `develop` por pull request. `develop` es la rama de integración y `main` solo recibe líneas base (hoy `v1.0.0`). Los commits van con el formato `tipo(ámbito): descripción`.
 
 ## Cambios: todo PR nace de un RFC
 
@@ -108,9 +108,9 @@ Una línea base es una versión aprobada y congelada en `main`. Solo cambia medi
 
 | Línea base | Versión | Contenido | Fecha | Estado |
 |---|---|---|---|---|
-| LB-0 | — (commit `4b4fead`) | Estructura inicial del proyecto | 25/11/2026 | Vigente |
-| LB-1 | `v0.1.0` | Entrega 1: repositorio y reglas, Docker Compose (db, backend, frontend), CI, página de estado. RFC 0001, 0003, 0004 y 0005 | 28/11/2026 | En preparación |
-| LB-2 | `v1.0.0` | Entrega 2: resumen y quiz con Ollama, historial y progreso, imágenes en GitHub Container Registry | 05/12/2026 | Planificada |
+| LB-0 | — (commit `4b4fead`) | Estructura inicial del proyecto | 25/11/2026 | Superada |
+| LB-1 | [`v0.1.0`](https://github.com/ramon4569/studydock/releases/tag/v0.1.0) | Entrega 1: repositorio y reglas, Docker Compose (db, backend, frontend), CI, página de estado. RFC 0001, 0003, 0004 y 0005 (PR #1–#4) | 28/11/2026 | Superada |
+| LB-2 | [`v1.0.0`](https://github.com/ramon4569/studydock/releases/tag/v1.0.0) | Entrega 2: Ollama como 5.º contenedor, resumen y quiz con IA, historial y progreso, imágenes en GitHub Container Registry, Dependabot. RFC 0001 a 0007 (PR #6–#25) | Creada el 02/12/2026 · entregada el 05/12/2026 | **Vigente** |
 
 Versionado semántico: `v0.x.y` durante el desarrollo y `v1.0.0` en la entrega final.
 
@@ -119,8 +119,8 @@ Para crear una línea base: PR `develop → main` con 2 aprobaciones y el CI en 
 ```bash
 git switch main
 git pull
-git tag -a v0.1.0 -m "LB-1: Entrega 1"
-git push origin v0.1.0
+git tag -a v1.0.0 -m "LB-2: Entrega 2"
+git push origin v1.0.0
 ```
 
 El detalle de cada línea base y de los cambios aprobados (RFC → PR → versión) está en [`docs/configuracion/lineas-base.md`](docs/configuracion/lineas-base.md).
