@@ -13,11 +13,35 @@ async function revisarBackend() {
   try {
     await getHealth();
     estado.className = 'estado ok';
-    estado.textContent = '● Backend en línea';
+    estado.textContent = 'Backend en línea';
   } catch (error) {
     estado.className = 'estado error';
-    estado.textContent = '● Backend no disponible';
+    estado.textContent = 'Backend no disponible';
   }
+}
+
+function crearRejilla(clase) {
+  const rejilla = document.createElement('div');
+  rejilla.className = clase;
+  app.appendChild(rejilla);
+  return rejilla;
+}
+
+// Bienvenida de la pagina de apuntes con los tres pasos de la app
+function renderPortada() {
+  const portada = document.createElement('section');
+  portada.className = 'portada';
+  portada.innerHTML = `
+    <h1>Estudia mejor con tus propios apuntes</h1>
+    <p>Pega tus apuntes y una IA que corre en tu equipo te prepara un resumen y un quiz para repasar. Sin internet y sin enviar tus datos fuera.</p>
+    <ol class="pasos">
+      <li><b>1</b>Pega tus apuntes</li>
+      <li><b>2</b>Genera el resumen</li>
+      <li><b>3</b>Practica con el quiz</li>
+      <li><b>4</b>Mira tu progreso</li>
+    </ol>
+  `;
+  app.appendChild(portada);
 }
 
 export async function navigate() {
@@ -29,16 +53,19 @@ export async function navigate() {
   });
 
   if (vista === 'documento' && id) {
-    const doc = await renderDocument(app, id);
+    const rejilla = crearRejilla('rejilla-doc');
+    const doc = await renderDocument(rejilla, id);
     if (doc) {
-      await renderSummary(app, doc.id);
-      await renderQuiz(app, doc.id);
+      await renderSummary(rejilla, doc.id);
+      await renderQuiz(rejilla, doc.id);
     }
   } else if (vista === 'progreso') {
     await renderProgress(app);
   } else {
-    renderDocumentForm(app);
-    await renderDocumentList(app);
+    renderPortada();
+    const rejilla = crearRejilla('rejilla');
+    renderDocumentForm(rejilla);
+    await renderDocumentList(rejilla);
   }
 }
 

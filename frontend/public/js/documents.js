@@ -6,9 +6,15 @@ export function formatearFecha(fecha) {
   return new Date(fecha).toLocaleString('es-DO', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-function crearTarjeta(titulo) {
+export function crearTarjeta(titulo, etiqueta) {
   const tarjeta = document.createElement('section');
   tarjeta.className = 'tarjeta';
+  if (etiqueta) {
+    const marca = document.createElement('span');
+    marca.className = 'etiqueta';
+    marca.textContent = etiqueta;
+    tarjeta.appendChild(marca);
+  }
   const h2 = document.createElement('h2');
   h2.textContent = titulo;
   tarjeta.appendChild(h2);
@@ -16,15 +22,24 @@ function crearTarjeta(titulo) {
 }
 
 export function renderDocumentForm(contenedor) {
-  const tarjeta = crearTarjeta('Nuevos apuntes');
+  const tarjeta = crearTarjeta('Nuevos apuntes', 'Paso 1');
   const form = document.createElement('form');
   form.className = 'formulario';
   form.innerHTML = `
     <input name="titulo" type="text" maxlength="200" placeholder="Título (ej. Redes - Tema 3)" required>
-    <textarea name="contenido" rows="8" maxlength="50000" placeholder="Pega aquí tus apuntes" required></textarea>
-    <button type="submit">Guardar apuntes</button>
+    <textarea name="contenido" rows="10" maxlength="50000" placeholder="Pega aquí tus apuntes: un tema, una clase o un capítulo" required></textarea>
+    <div class="pie-form">
+      <span class="contador">0 / 50.000 caracteres</span>
+      <button type="submit">Guardar apuntes</button>
+    </div>
     <p class="mensaje"></p>
   `;
+
+  const contador = form.querySelector('.contador');
+  form.contenido.addEventListener('input', () => {
+    const n = form.contenido.value.length;
+    contador.textContent = n.toLocaleString('es') + ' / 50.000 caracteres';
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -53,7 +68,7 @@ export function renderDocumentForm(contenedor) {
 }
 
 export async function renderDocumentList(contenedor) {
-  const tarjeta = crearTarjeta('Mis apuntes');
+  const tarjeta = crearTarjeta('Mis apuntes', 'Biblioteca');
   const estado = document.createElement('p');
   estado.textContent = 'Cargando...';
   tarjeta.appendChild(estado);
@@ -62,9 +77,11 @@ export async function renderDocumentList(contenedor) {
   try {
     const documentos = await listDocuments();
     if (documentos.length === 0) {
-      estado.textContent = 'Todavía no has guardado apuntes.';
+      estado.className = 'vacio';
+      estado.textContent = 'Todavía no has guardado apuntes. Empieza pegando los de tu próxima clase.';
       return;
     }
+    tarjeta.querySelector('h2').textContent = 'Mis apuntes (' + documentos.length + ')';
 
     const lista = document.createElement('ul');
     lista.className = 'lista';
@@ -72,11 +89,22 @@ export async function renderDocumentList(contenedor) {
       const item = document.createElement('li');
       const enlace = document.createElement('a');
       enlace.href = '#/documento/' + doc.id;
-      enlace.textContent = doc.title;
+      const inicial = document.createElement('span');
+      inicial.className = 'inicial';
+      inicial.textContent = doc.title.trim().charAt(0).toUpperCase() || '?';
+      const texto = document.createElement('span');
+      texto.className = 'lista-texto';
+      const titulo = document.createElement('strong');
+      titulo.textContent = doc.title;
       const fecha = document.createElement('span');
       fecha.className = 'fecha';
       fecha.textContent = formatearFecha(doc.created_at);
-      item.append(enlace, fecha);
+      texto.append(titulo, fecha);
+      const flecha = document.createElement('span');
+      flecha.className = 'flecha';
+      flecha.textContent = '→';
+      enlace.append(inicial, texto, flecha);
+      item.appendChild(enlace);
       lista.appendChild(item);
     });
     estado.replaceWith(lista);
@@ -87,7 +115,7 @@ export async function renderDocumentList(contenedor) {
 
 // Muestra un documento. Devuelve el documento o null si no se pudo cargar
 export async function renderDocument(contenedor, id) {
-  const tarjeta = crearTarjeta('Apuntes');
+  const tarjeta = crearTarjeta('Apuntes', 'Tus apuntes');
   contenedor.appendChild(tarjeta);
 
   let doc;
@@ -115,10 +143,11 @@ export async function renderDocument(contenedor, id) {
   acciones.className = 'acciones';
   const volver = document.createElement('a');
   volver.href = '#/apuntes';
-  volver.textContent = '← Volver';
+  volver.className = 'volver';
+  volver.textContent = '← Volver a mis apuntes';
   const borrar = document.createElement('button');
   borrar.type = 'button';
-  borrar.className = 'secundario';
+  borrar.className = 'secundario peligro';
   borrar.textContent = 'Borrar apuntes';
   borrar.addEventListener('click', async () => {
     if (!confirm('¿Borrar estos apuntes con su resumen y sus quizzes?')) {
@@ -131,8 +160,9 @@ export async function renderDocument(contenedor, id) {
       alert(error.message);
     }
   });
-  acciones.append(volver, borrar);
+  acciones.append(fecha, borrar);
 
-  tarjeta.append(fecha, texto, acciones);
+  tarjeta.prepend(volver);
+  tarjeta.append(texto, acciones);
   return doc;
 }
