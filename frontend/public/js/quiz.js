@@ -7,6 +7,7 @@ export async function renderQuiz(contenedor, documentId) {
   const tarjeta = document.createElement('section');
   tarjeta.className = 'tarjeta';
   tarjeta.innerHTML = `
+    <span class="etiqueta">Paso 3 · Practica</span>
     <h2>Quiz</h2>
     <div class="quiz">Cargando...</div>
     <div class="acciones">
@@ -50,7 +51,7 @@ export async function renderQuiz(contenedor, documentId) {
       mostrarQuiz(zona, quiz, mensaje);
       boton.textContent = 'Generar otro quiz';
     } else {
-      zona.textContent = 'Estos apuntes todavía no tienen quiz.';
+      zona.textContent = 'Estos apuntes todavía no tienen quiz. Elige cuántas preguntas quieres y pulsa «Generar quiz».';
     }
   } catch (error) {
     zona.textContent = '';
@@ -129,8 +130,12 @@ export function gradeQuiz(form, intento, repetir) {
 
   const porcentaje = Math.round((intento.score / intento.total) * 100);
   const nota = document.createElement('p');
-  nota.className = 'nota';
-  nota.textContent = 'Sacaste ' + intento.score + ' de ' + intento.total + ' (' + porcentaje + '%)';
+  nota.className = 'nota ' + (porcentaje >= 70 ? 'alta' : porcentaje < 50 ? 'baja' : '');
+  const cifra = document.createElement('strong');
+  cifra.textContent = porcentaje + '%';
+  const frase = document.createElement('span');
+  frase.textContent = 'Sacaste ' + intento.score + ' de ' + intento.total + (porcentaje >= 70 ? '. ¡Buen trabajo!' : '. Repasa el resumen y vuelve a intentarlo.');
+  nota.append(cifra, frase);
 
   const otraVez = document.createElement('button');
   otraVez.type = 'button';

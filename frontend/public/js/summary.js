@@ -7,6 +7,7 @@ export async function renderSummary(contenedor, documentId) {
   const tarjeta = document.createElement('section');
   tarjeta.className = 'tarjeta';
   tarjeta.innerHTML = `
+    <span class="etiqueta">Paso 2 · IA local</span>
     <h2>Resumen</h2>
     <div class="resumen">Cargando...</div>
     <p class="detalle"></p>
@@ -22,7 +23,7 @@ export async function renderSummary(contenedor, documentId) {
 
   function pintar(resumen) {
     if (!resumen) {
-      texto.textContent = 'Estos apuntes todavía no tienen resumen.';
+      texto.textContent = 'Estos apuntes todavía no tienen resumen. Pulsa «Generar resumen» y la IA lo preparará en menos de un minuto.';
       detalle.textContent = '';
       boton.textContent = 'Generar resumen';
       return;
