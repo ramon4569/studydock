@@ -50,12 +50,12 @@ La primera vez tarda varios minutos: se construyen las imágenes y `ollama-init`
 | `ollama` | `running (healthy)` |
 | `ollama-init` | `exited (0)`: el modelo ya está descargado |
 
-Abre **http://localhost:8080**. Arriba a la derecha debe aparecer **Backend en línea** en verde.
+Abre **http://localhost:8080**. Arriba a la derecha debe aparecer **Servidor en línea** en verde.
 
 ### Uso de la aplicación
 1. **Apuntes**: escribe un título, pega los apuntes y pulsa **Guardar apuntes**.
 2. En la página de los apuntes pulsa **Generar resumen** (10 a 60 s sin GPU).
-3. Elige 3, 5 o 10 preguntas y pulsa **Generar quiz**. Responde y pulsa **Corregir**.
+3. Elige 3, 5 o 10 preguntas y pulsa **Generar cuestionario**. Responde y pulsa **Corregir**.
 4. **Progreso** muestra los quizzes hechos, la nota promedio, la mejor nota y el historial.
 
 ### Usar las imágenes publicadas (sin compilar)
@@ -90,7 +90,7 @@ docker pull ghcr.io/ramon4569/studydock/frontend:v1.1.0
 |---|---|---|
 | «La IA todavía está cargando el modelo» (503) | `ollama-init` no ha terminado la descarga | Esperar; ver `docker compose logs -f ollama-init` |
 | «La IA tardó demasiado» (504) | Equipo lento o sin GPU | Repetir; o usar `OLLAMA_MODEL=llama3.2:1b` |
-| «Backend no disponible» en la cabecera | El backend no está `healthy` | `docker compose logs backend`; revisar `DATABASE_URL` |
+| «Servidor no disponible» en la cabecera | El backend no está `healthy` | `docker compose logs backend`; revisar `DATABASE_URL` |
 | `port is already allocated` | 8080 o 3000 ocupados | Cerrar el programa que los usa o cambiar el puerto publicado en `docker-compose.yml` |
 | El backend reinicia en bucle | Contraseña distinta en `POSTGRES_PASSWORD` y `DATABASE_URL` | Igualarlas y ejecutar `docker compose down -v && docker compose up --build -d` (borra los datos) |
 | Ollama se cierra solo | Falta RAM | Cerrar programas o bajar a `llama3.2:1b` |

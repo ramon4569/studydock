@@ -6,16 +6,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 Cambio aprobado: [RFC-0008](docs/rfcs/0008-cierre-del-proyecto-v1.1.0.md).
 
 ### Añadido
-- Portada en la página de apuntes con los cuatro pasos de uso.
+- Encabezado en la página de apuntes con la descripción del sistema.
 - Contador de caracteres en el formulario de apuntes (límite de 50 000 del RFC-0006).
 - Indicador **mejor nota** y barras de nota por intento en Progreso.
 - Favicon, logotipo y pie con la versión.
 - Documentación de entrega: [instalación](docs/instalacion.md), este historial, [evidencias de pruebas](docs/pruebas/evidencias.md) e [informe final de gestión de configuración](docs/configuracion/informe-final.md).
 
 ### Cambiado
-- Rediseño visual completo del frontend: paleta propia, tarjetas, navegación tipo píldora, diseño en dos columnas y adaptable a móvil.
-- Opciones del quiz como tarjetas seleccionables; nota final destacada con color según el resultado.
-- Estados vacíos con mensajes que indican el siguiente paso.
+- Rediseño visual completo del frontend con un estilo formal: azul marino institucional, paneles con bordes finos, navegación por pestañas, dos columnas y diseño adaptable a móvil.
+- La corrección del cuestionario indica «Correcta» y «Su respuesta» además del color; el resultado se muestra en un recuadro con la nota en %.
+- Textos de la interfaz revisados con un registro formal (quiz → cuestionario, «Servidor en línea»).
 
 ### Sin cambios
 - API (contrato del RFC-0006), base de datos, Docker Compose y pipeline de CI/CD.

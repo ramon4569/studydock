@@ -84,8 +84,8 @@ La primera vez, `ollama-init` descarga el modelo (unos 2 GB con `llama3.2:3b`); 
 1. En **Apuntes**, escribe un título, pega tus apuntes y dale a **Guardar apuntes**.
 2. Se abre la página de esos apuntes. Ahí puedes:
    - **Generar resumen**: la IA resume los apuntes. Mientras trabaja sale un indicador con los segundos que lleva.
-   - **Generar quiz**: eliges 3, 5 o 10 preguntas, las respondes y le das a **Corregir**. Las correctas salen en verde y tus fallos en rojo.
-3. En **Progreso** ves cuántos quizzes has hecho, tu promedio y el historial de intentos.
+   - **Generar cuestionario**: eliges 3, 5 o 10 preguntas, las respondes y le das a **Corregir**. Cada opción se marca como «Correcta» o «Su respuesta» y se muestra el resultado en %.
+3. En **Progreso** ves cuántos cuestionarios has hecho, tu nota promedio, tu mejor nota y el historial de intentos.
 
 Para probar sin Ollama, pon `AI_PROVIDER=mock` en `.env`: el resumen y el quiz salen simulados al momento.
 

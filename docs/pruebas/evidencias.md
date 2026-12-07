@@ -92,14 +92,14 @@ Recorrido manual en escritorio (1280 px) y móvil (390 px): guardar apuntes, abr
 
 | Caso | Comprobación | Resultado |
 |---|---|---|
-| Lista vacía | Mensaje con el siguiente paso | ✅ |
+| Lista vacía | Mensaje «Todavía no hay apuntes guardados» | ✅ |
 | Contador de caracteres | Se actualiza al escribir | ✅ |
 | Quiz sin responder todo | «Responde todas las preguntas antes de corregir» | ✅ |
-| Corrección | Correcta en verde con ✓, fallo en rojo con ✗, nota en % | ✅ |
+| Corrección | «Correcta» en verde, «Su respuesta» en rojo, resultado en % | ✅ |
 | Loader | Muestra los segundos mientras la IA responde | ✅ |
 | Progreso | Total, promedio, mejor nota y barra por intento | ✅ |
 | Móvil | Una columna, navegación visible | ✅ |
-| Backend caído | Cabecera muestra «Backend no disponible» en rojo | ✅ |
+| Backend caído | Cabecera muestra «Servidor no disponible» en rojo | ✅ |
 
 Capturas:
 
