@@ -7,8 +7,7 @@ export async function renderQuiz(contenedor, documentId) {
   const tarjeta = document.createElement('section');
   tarjeta.className = 'tarjeta';
   tarjeta.innerHTML = `
-    <span class="etiqueta">Paso 3 · Practica</span>
-    <h2>Quiz</h2>
+    <h2>Cuestionario</h2>
     <div class="quiz">Cargando...</div>
     <div class="acciones">
       <label>Preguntas:
@@ -18,7 +17,7 @@ export async function renderQuiz(contenedor, documentId) {
           <option value="10">10</option>
         </select>
       </label>
-      <button type="button">Generar quiz</button>
+      <button type="button">Generar cuestionario</button>
     </div>
     <p class="mensaje"></p>
   `;
@@ -32,11 +31,11 @@ export async function renderQuiz(contenedor, documentId) {
   boton.addEventListener('click', async () => {
     mensaje.textContent = '';
     boton.disabled = true;
-    showLoader('Generando el quiz...');
+    showLoader('Generando el cuestionario...');
     try {
       const quiz = await requestQuiz(documentId, Number(cantidad.value));
       mostrarQuiz(zona, quiz, mensaje);
-      boton.textContent = 'Generar otro quiz';
+      boton.textContent = 'Generar otro cuestionario';
     } catch (error) {
       mensaje.textContent = error.message;
     } finally {
@@ -49,9 +48,9 @@ export async function renderQuiz(contenedor, documentId) {
     const quiz = await getQuiz(documentId);
     if (quiz) {
       mostrarQuiz(zona, quiz, mensaje);
-      boton.textContent = 'Generar otro quiz';
+      boton.textContent = 'Generar otro cuestionario';
     } else {
-      zona.textContent = 'Estos apuntes todavía no tienen quiz. Elige cuántas preguntas quieres y pulsa «Generar quiz».';
+      zona.textContent = 'Aún no se ha generado un cuestionario para estos apuntes.';
     }
   } catch (error) {
     zona.textContent = '';
@@ -134,7 +133,7 @@ export function gradeQuiz(form, intento, repetir) {
   const cifra = document.createElement('strong');
   cifra.textContent = porcentaje + '%';
   const frase = document.createElement('span');
-  frase.textContent = 'Sacaste ' + intento.score + ' de ' + intento.total + (porcentaje >= 70 ? '. ¡Buen trabajo!' : '. Repasa el resumen y vuelve a intentarlo.');
+  frase.textContent = 'Resultado: ' + intento.score + ' de ' + intento.total + ' respuestas correctas.';
   nota.append(cifra, frase);
 
   const otraVez = document.createElement('button');

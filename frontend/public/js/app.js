@@ -13,10 +13,10 @@ async function revisarBackend() {
   try {
     await getHealth();
     estado.className = 'estado ok';
-    estado.textContent = 'Backend en línea';
+    estado.textContent = 'Servidor en línea';
   } catch (error) {
     estado.className = 'estado error';
-    estado.textContent = 'Backend no disponible';
+    estado.textContent = 'Servidor no disponible';
   }
 }
 
@@ -27,19 +27,13 @@ function crearRejilla(clase) {
   return rejilla;
 }
 
-// Bienvenida de la pagina de apuntes con los tres pasos de la app
+// Encabezado de la pagina de apuntes
 function renderPortada() {
   const portada = document.createElement('section');
-  portada.className = 'portada';
+  portada.className = 'encabezado';
   portada.innerHTML = `
-    <h1>Estudia mejor con tus propios apuntes</h1>
-    <p>Pega tus apuntes y una IA que corre en tu equipo te prepara un resumen y un quiz para repasar. Sin internet y sin enviar tus datos fuera.</p>
-    <ol class="pasos">
-      <li><b>1</b>Pega tus apuntes</li>
-      <li><b>2</b>Genera el resumen</li>
-      <li><b>3</b>Practica con el quiz</li>
-      <li><b>4</b>Mira tu progreso</li>
-    </ol>
+    <h1>Mis apuntes</h1>
+    <p>Registre sus apuntes para generar resúmenes y cuestionarios con el modelo de lenguaje local.</p>
   `;
   app.appendChild(portada);
 }
