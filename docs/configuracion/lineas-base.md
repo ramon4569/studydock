@@ -8,7 +8,8 @@ Definido en [RFC-0005](../rfcs/0005-trazabilidad-pr-rfc-y-lineas-base.md). Una l
 |---|---|---|---|---|---|
 | LB-0 | — | commit `4b4fead` en `main` | 25/11/2026 | Superada por LB-1 | Ramón E. |
 | LB-1 | `v0.1.0` | tag [`v0.1.0`](https://github.com/ramon4569/studydock/releases/tag/v0.1.0) → commit `104ceda` (fusión del PR #4) | 28/11/2026 | Superada por LB-2 | Ramón E. |
-| LB-2 | `v1.0.0` | tag [`v1.0.0`](https://github.com/ramon4569/studydock/releases/tag/v1.0.0) → commit `1a24b28` en `main` (fusión del PR #6) | 02/12/2026 | **Vigente** | Ramón E. |
+| LB-2 | `v1.0.0` | tag [`v1.0.0`](https://github.com/ramon4569/studydock/releases/tag/v1.0.0) → commit `1a24b28` en `main` (fusión del PR #6) | 02/12/2026 | Superada por LB-3 | Ramón E. |
+| LB-3 | `v1.1.0` | tag [`v1.1.0`](https://github.com/ramon4569/studydock/releases/tag/v1.1.0) → fusión del PR __PR_REL__ en `main` | 07/12/2026 | **Vigente** | Ramón E. |
 
 > El tag `v0.1.0` se creó el 02/12/2026 sobre el commit de cierre de la Entrega 1 (`104ceda`, 28/11/2026), que es la fecha de la línea base.
 
@@ -26,6 +27,8 @@ Definido en [RFC-0005](../rfcs/0005-trazabilidad-pr-rfc-y-lineas-base.md). Una l
 | RFC-0001 | Contenedor de Ollama (5 servicios) y diagrama | Aceptado | #12 | Ramón E. | 01/12/2026 | LB-2 |
 | RFC-0004 | Release de imágenes a GitHub Packages (GHCR) | Aceptado | #13 | Ramón E. | 01/12/2026 | LB-2 |
 | RFC-0007 | Política de actualización de dependencias (Dependabot) | Aceptado | #22 (propuesta), #23 (implementación) | Ramón E. | 01/12/2026 | LB-2 |
+| RFC-0005 | Registro de LB-1 y LB-2 y estado en el README | Aceptado | #26 | Ramón E. | 02/12/2026 | LB-3 |
+| RFC-0008 | Interfaz final, documentación de entrega y LB-3 | Implementado | __PR_PROP__ (propuesta), __PR_IMPL__ (implementación), __PR_REL__ (release) | Ramón E. | 07/12/2026 | LB-3 |
 
 ## Cómo crear una línea base
 
@@ -34,7 +37,7 @@ Definido en [RFC-0005](../rfcs/0005-trazabilidad-pr-rfc-y-lineas-base.md). Una l
 # 2. Tras fusionar, crear el tag en main (o un Release en GitHub con ese tag):
 git switch main
 git pull
-git tag -a v1.0.0 -m "LB-2: Entrega 2"
-git push origin v1.0.0
+git tag -a v1.1.0 -m "LB-3: Entrega final"
+git push origin v1.1.0
 # 3. Actualizar las tablas de este documento (estado, PR y fecha) con un PR [RFC-0005]
 ```
