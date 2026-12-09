@@ -1,0 +1,92 @@
+PASS tests/ollamaProvider.test.js
+  ollamaProvider
+    ✓ summarize pide format json al modelo configurado (7 ms)
+    ✓ reintenta una vez si el JSON es inválido (2 ms)
+    ✓ responde 502 si el JSON sigue inválido tras el reintento (1 ms)
+    ✓ responde 503 «modelo cargando» si Ollama no conecta (1 ms)
+    ✓ responde 503 si el modelo aún no se ha descargado (404) (1 ms)
+    ✓ responde 504 si se agota el tiempo (1 ms)
+    ✓ isModelReady comprueba /api/tags (1 ms)
+    ✓ reintenta si llegan menos preguntas de las pedidas (1 ms)
+    ✓ devuelve las preguntas que haya si tras el reintento siguen faltando (1 ms)
+    ✓ el prompt pide exactamente el número de preguntas (1 ms)
+
+PASS tests/summaries.test.js
+  resúmenes
+    ✓ POST /documents/:id/summary genera y guarda el resumen (29 ms)
+    ✓ documento inexistente responde 404 (6 ms)
+    ✓ si la IA está cargando responde 503 (3 ms)
+    ✓ GET /documents/:id/summary devuelve el último resumen (4 ms)
+    ✓ GET sin resumen responde 404 (3 ms)
+
+PASS tests/quizzes.test.js
+  quiz
+    ✓ POST /documents/:id/quiz genera el quiz sin revelar las respuestas (68 ms)
+    ✓ count fuera de rango responde 400 (7 ms)
+    ✓ GET /documents/:id/quiz sin quiz responde 404 (4 ms)
+    ✓ GET /documents/:id/quiz oculta las respuestas (3 ms)
+  intentos
+    ✓ POST /quizzes/:id/attempts corrige y guarda el intento (9 ms)
+    ✓ respuestas inválidas responden 400 (3 ms)
+    ✓ respuestas inválidas responden 400 (3 ms)
+    ✓ respuestas inválidas responden 400 (4 ms)
+    ✓ respuestas inválidas responden 400 (5 ms)
+    ✓ quiz inexistente responde 404 (4 ms)
+
+PASS tests/documents.test.js
+  documentos
+    ✓ GET /documents lista los documentos (55 ms)
+    ✓ POST /documents crea un documento (14 ms)
+    ✓ POST /documents con datos inválidos responde 400 (5 ms)
+    ✓ POST /documents con datos inválidos responde 400 (4 ms)
+    ✓ POST /documents con datos inválidos responde 400 (4 ms)
+    ✓ POST /documents con datos inválidos responde 400 (4 ms)
+    ✓ GET /documents/:id devuelve el documento (3 ms)
+    ✓ GET /documents/:id inexistente responde 404 (3 ms)
+    ✓ un id no numérico responde 400 (5 ms)
+    ✓ DELETE /documents/:id responde 204 (3 ms)
+    ✓ DELETE /documents/:id inexistente responde 404 (2 ms)
+    ✓ un JSON mal formado responde 400 (5 ms)
+
+PASS tests/ai.test.js
+  proveedor de IA
+    ✓ AI_PROVIDER=mock devuelve el mockProvider (1 ms)
+    ✓ sin AI_PROVIDER usa el mock
+    ✓ un valor desconocido lanza error (6 ms)
+  mockProvider
+    ✓ summarize devuelve un texto
+    ✓ generateQuiz devuelve preguntas con el formato de quizzes.questions (1 ms)
+
+PASS tests/validateJson.test.js
+  validateSummary
+    ✓ acepta { summary }
+    ✓ acepta JSON dentro de un bloque ```json (1 ms)
+    ✓ rechaza no es json (8 ms)
+    ✓ rechaza {} (1 ms)
+    ✓ rechaza {"summary": ""} (8 ms)
+    ✓ rechaza {"summary": 5}
+  validateQuiz
+    ✓ acepta { questions } y la lista directa (1 ms)
+    ✓ rechaza sin preguntas (1 ms)
+    ✓ rechaza sin texto
+    ✓ rechaza pocas opciones (1 ms)
+    ✓ rechaza answer fuera de rango (1 ms)
+    ✓ rechaza answer no entero
+    ✓ exige el número de preguntas pedido (1 ms)
+
+PASS tests/progress.test.js
+  GET /progress
+    ✓ devuelve el historial y la media (6 ms)
+    ✓ sin intentos devuelve ceros (3 ms)
+
+PASS tests/health.test.js
+  GET /health
+    ✓ responde 200 cuando la base de datos responde (3 ms)
+    ✓ responde 503 cuando la base de datos falla (2 ms)
+    ✓ ruta inexistente responde 404 (1 ms)
+
+Test Suites: 8 passed, 8 total
+Tests:       60 passed, 60 total
+Snapshots:   0 total
+Time:        1.234 s
+Ran all test suites.

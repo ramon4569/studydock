@@ -13,11 +13,29 @@ async function revisarBackend() {
   try {
     await getHealth();
     estado.className = 'estado ok';
-    estado.textContent = '● Backend en línea';
+    estado.textContent = 'Servidor en línea';
   } catch (error) {
     estado.className = 'estado error';
-    estado.textContent = '● Backend no disponible';
+    estado.textContent = 'Servidor no disponible';
   }
+}
+
+function crearRejilla(clase) {
+  const rejilla = document.createElement('div');
+  rejilla.className = clase;
+  app.appendChild(rejilla);
+  return rejilla;
+}
+
+// Encabezado de la pagina de apuntes
+function renderPortada() {
+  const portada = document.createElement('section');
+  portada.className = 'encabezado';
+  portada.innerHTML = `
+    <h1>Mis apuntes</h1>
+    <p>Registre sus apuntes para generar resúmenes y cuestionarios con el modelo de lenguaje local.</p>
+  `;
+  app.appendChild(portada);
 }
 
 export async function navigate() {
@@ -29,16 +47,19 @@ export async function navigate() {
   });
 
   if (vista === 'documento' && id) {
-    const doc = await renderDocument(app, id);
+    const rejilla = crearRejilla('rejilla-doc');
+    const doc = await renderDocument(rejilla, id);
     if (doc) {
-      await renderSummary(app, doc.id);
-      await renderQuiz(app, doc.id);
+      await renderSummary(rejilla, doc.id);
+      await renderQuiz(rejilla, doc.id);
     }
   } else if (vista === 'progreso') {
     await renderProgress(app);
   } else {
-    renderDocumentForm(app);
-    await renderDocumentList(app);
+    renderPortada();
+    const rejilla = crearRejilla('rejilla');
+    renderDocumentForm(rejilla);
+    await renderDocumentList(rejilla);
   }
 }
 

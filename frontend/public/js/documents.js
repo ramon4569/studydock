@@ -20,11 +20,20 @@ export function renderDocumentForm(contenedor) {
   const form = document.createElement('form');
   form.className = 'formulario';
   form.innerHTML = `
-    <input name="titulo" type="text" maxlength="200" placeholder="Título (ej. Redes - Tema 3)" required>
-    <textarea name="contenido" rows="8" maxlength="50000" placeholder="Pega aquí tus apuntes" required></textarea>
-    <button type="submit">Guardar apuntes</button>
+    <input name="titulo" type="text" maxlength="200" placeholder="Título (por ejemplo, Redes - Tema 3)" required>
+    <textarea name="contenido" rows="10" maxlength="50000" placeholder="Contenido de los apuntes" required></textarea>
+    <div class="pie-form">
+      <span class="contador">0 / 50.000 caracteres</span>
+      <button type="submit">Guardar apuntes</button>
+    </div>
     <p class="mensaje"></p>
   `;
+
+  const contador = form.querySelector('.contador');
+  form.contenido.addEventListener('input', () => {
+    const n = form.contenido.value.length;
+    contador.textContent = n.toLocaleString('es') + ' / 50.000 caracteres';
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -53,7 +62,7 @@ export function renderDocumentForm(contenedor) {
 }
 
 export async function renderDocumentList(contenedor) {
-  const tarjeta = crearTarjeta('Mis apuntes');
+  const tarjeta = crearTarjeta('Apuntes guardados');
   const estado = document.createElement('p');
   estado.textContent = 'Cargando...';
   tarjeta.appendChild(estado);
@@ -62,9 +71,11 @@ export async function renderDocumentList(contenedor) {
   try {
     const documentos = await listDocuments();
     if (documentos.length === 0) {
-      estado.textContent = 'Todavía no has guardado apuntes.';
+      estado.className = 'vacio';
+      estado.textContent = 'Todavía no hay apuntes guardados.';
       return;
     }
+    tarjeta.querySelector('h2').textContent = 'Apuntes guardados (' + documentos.length + ')';
 
     const lista = document.createElement('ul');
     lista.className = 'lista';
@@ -72,11 +83,19 @@ export async function renderDocumentList(contenedor) {
       const item = document.createElement('li');
       const enlace = document.createElement('a');
       enlace.href = '#/documento/' + doc.id;
-      enlace.textContent = doc.title;
+      const texto = document.createElement('span');
+      texto.className = 'lista-texto';
+      const titulo = document.createElement('strong');
+      titulo.textContent = doc.title;
       const fecha = document.createElement('span');
       fecha.className = 'fecha';
       fecha.textContent = formatearFecha(doc.created_at);
-      item.append(enlace, fecha);
+      texto.append(titulo, fecha);
+      const flecha = document.createElement('span');
+      flecha.className = 'flecha';
+      flecha.textContent = '›';
+      enlace.append(texto, flecha);
+      item.appendChild(enlace);
       lista.appendChild(item);
     });
     estado.replaceWith(lista);
@@ -115,11 +134,12 @@ export async function renderDocument(contenedor, id) {
   acciones.className = 'acciones';
   const volver = document.createElement('a');
   volver.href = '#/apuntes';
-  volver.textContent = '← Volver';
+  volver.className = 'volver';
+  volver.textContent = '‹ Volver a la lista';
   const borrar = document.createElement('button');
   borrar.type = 'button';
-  borrar.className = 'secundario';
-  borrar.textContent = 'Borrar apuntes';
+  borrar.className = 'secundario peligro';
+  borrar.textContent = 'Eliminar apuntes';
   borrar.addEventListener('click', async () => {
     if (!confirm('¿Borrar estos apuntes con su resumen y sus quizzes?')) {
       return;
@@ -131,8 +151,9 @@ export async function renderDocument(contenedor, id) {
       alert(error.message);
     }
   });
-  acciones.append(volver, borrar);
+  acciones.append(fecha, borrar);
 
-  tarjeta.append(fecha, texto, acciones);
+  tarjeta.querySelector('h2').after(volver);
+  tarjeta.append(texto, acciones);
   return doc;
 }
