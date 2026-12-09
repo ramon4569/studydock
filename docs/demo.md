@@ -11,7 +11,7 @@ docker compose up --build -d
 docker compose ps        # todos "healthy"; ollama-init "exited (0)"
 ```
 
-Abrir http://localhost:8080 y comprobar que arriba a la derecha sale **● Backend en línea**.
+Abrir http://localhost:8080 y comprobar que arriba a la derecha sale **● Servidor en línea**.
 
 Hacer un resumen de prueba antes de entrar, para que el modelo ya esté cargado en memoria y no tarde de más en vivo.
 

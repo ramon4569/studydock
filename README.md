@@ -2,13 +2,31 @@
 
 App web donde pegas tus apuntes y una IA local (Ollama) te hace un resumen y un quiz. Todo corre con Docker Compose.
 
+**Versión final: [`v1.1.0`](https://github.com/ramon4569/studydock/releases/tag/v1.1.0) (LB-3).** Historial en [CHANGELOG.md](CHANGELOG.md).
+
+![StudyDock v1.1.0](docs/img/ui-apuntes.png)
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [Instalación y ejecución](docs/instalacion.md) | Requisitos, instalación, comandos y solución de problemas |
+| [Historial de versiones](CHANGELOG.md) | Cambios de `v0.1.0`, `v1.0.0` y `v1.1.0` |
+| [Arquitectura](docs/arquitectura.md) | Contenedores, red, volúmenes y frontend |
+| [Evidencias de pruebas](docs/pruebas/evidencias.md) | 60 tests, lint, CI, prueba de humo, punta a punta e interfaz |
+| [Informe final de gestión de configuración](docs/configuracion/informe-final.md) | EC, control de cambios, líneas base, auditorías y lecciones |
+| [Líneas base y cambios aprobados](docs/configuracion/lineas-base.md) | RFC → PR → versión |
+| [RFC](docs/rfcs/) | Las 8 decisiones técnicas del proyecto |
+| [Guion de la demo](docs/demo.md) | Orden de la presentación y quiz de respaldo |
+
 ## Cómo correrlo
 
-Hace falta tener Docker y Git.
+Hace falta tener Docker y Git. La guía completa está en [docs/instalacion.md](docs/instalacion.md).
 
 ```bash
 git clone https://github.com/ramon4569/studydock.git
 cd studydock
+git checkout v1.1.0
 cp .env.example .env
 docker compose up --build
 ```
@@ -66,8 +84,8 @@ La primera vez, `ollama-init` descarga el modelo (unos 2 GB con `llama3.2:3b`); 
 1. En **Apuntes**, escribe un título, pega tus apuntes y dale a **Guardar apuntes**.
 2. Se abre la página de esos apuntes. Ahí puedes:
    - **Generar resumen**: la IA resume los apuntes. Mientras trabaja sale un indicador con los segundos que lleva.
-   - **Generar quiz**: eliges 3, 5 o 10 preguntas, las respondes y le das a **Corregir**. Las correctas salen en verde y tus fallos en rojo.
-3. En **Progreso** ves cuántos quizzes has hecho, tu promedio y el historial de intentos.
+   - **Generar cuestionario**: eliges 3, 5 o 10 preguntas, las respondes y le das a **Corregir**. Cada opción se marca como «Correcta» o «Su respuesta» y se muestra el resultado en %.
+3. En **Progreso** ves cuántos cuestionarios has hecho, tu nota promedio, tu mejor nota y el historial de intentos.
 
 Para probar sin Ollama, pon `AI_PROVIDER=mock` en `.env`: el resumen y el quiz salen simulados al momento.
 
@@ -89,7 +107,7 @@ Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El guion de la pre
 
 ## Ramas
 
-Cada uno trabaja en su rama (`feature/infra`, `feature/backend`, `feature/frontend`) y los cambios entran a `develop` por pull request. Los commits van con el formato `tipo(ámbito): descripción`.
+Cada uno trabaja en su rama (`feature/infra`, `feature/backend`, `feature/frontend`) y los cambios entran a `develop` por pull request. `develop` es la rama de integración y `main` solo recibe líneas base (hoy `v1.0.0`). Los commits van con el formato `tipo(ámbito): descripción`.
 
 ## Cambios: todo PR nace de un RFC
 
@@ -108,19 +126,20 @@ Una línea base es una versión aprobada y congelada en `main`. Solo cambia medi
 
 | Línea base | Versión | Contenido | Fecha | Estado |
 |---|---|---|---|---|
-| LB-0 | — (commit `4b4fead`) | Estructura inicial del proyecto | 25/11/2026 | Vigente |
-| LB-1 | `v0.1.0` | Entrega 1: repositorio y reglas, Docker Compose (db, backend, frontend), CI, página de estado. RFC 0001, 0003, 0004 y 0005 | 28/11/2026 | En preparación |
-| LB-2 | `v1.0.0` | Entrega 2: resumen y quiz con Ollama, historial y progreso, imágenes en GitHub Container Registry | 05/12/2026 | Planificada |
+| LB-0 | — (commit `4b4fead`) | Estructura inicial del proyecto | 25/11/2026 | Superada |
+| LB-1 | [`v0.1.0`](https://github.com/ramon4569/studydock/releases/tag/v0.1.0) | Entrega 1: repositorio y reglas, Docker Compose (db, backend, frontend), CI, página de estado. RFC 0001, 0003, 0004 y 0005 (PR #1–#4) | 28/11/2026 | Superada |
+| LB-2 | [`v1.0.0`](https://github.com/ramon4569/studydock/releases/tag/v1.0.0) | Entrega 2: Ollama como 5.º contenedor, resumen y quiz con IA, historial y progreso, imágenes en GitHub Container Registry, Dependabot. RFC 0001 a 0007 (PR #6–#25) | Creada el 02/12/2026 · entregada el 05/12/2026 | Superada |
+| LB-3 | [`v1.1.0`](https://github.com/ramon4569/studydock/releases/tag/v1.1.0) | Entrega final: interfaz rediseñada, guía de instalación, historial de versiones, evidencias de pruebas e informe final de GC. RFC-0008 | 09/12/2026 | **Vigente** |
 
-Versionado semántico: `v0.x.y` durante el desarrollo y `v1.0.0` en la entrega final.
+Versionado semántico: `v0.x.y` durante el desarrollo, `v1.0.0` en la primera versión completa y `v1.1.0` para las mejoras compatibles del cierre. Las líneas base publicadas no se rehacen.
 
 Para crear una línea base: PR `develop → main` con 2 aprobaciones y el CI en verde, y después:
 
 ```bash
 git switch main
 git pull
-git tag -a v0.1.0 -m "LB-1: Entrega 1"
-git push origin v0.1.0
+git tag -a v1.1.0 -m "LB-3: Entrega final"
+git push origin v1.1.0
 ```
 
 El detalle de cada línea base y de los cambios aprobados (RFC → PR → versión) está en [`docs/configuracion/lineas-base.md`](docs/configuracion/lineas-base.md).
@@ -129,4 +148,4 @@ El detalle de cada línea base y de los cambios aprobados (RFC → PR → versi�
 
 - Ramón E.: infraestructura, DevOps y CI/CD
 - Dubenny: backend e IA
-- John: frontend y documentación
+- Jonh: frontend y documentación

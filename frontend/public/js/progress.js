@@ -5,7 +5,7 @@ import { formatearFecha } from './documents.js';
 export async function renderProgress(contenedor) {
   const tarjeta = document.createElement('section');
   tarjeta.className = 'tarjeta';
-  tarjeta.innerHTML = '<h2>Mi progreso</h2><p>Cargando...</p>';
+  tarjeta.innerHTML = '<h2>Progreso</h2><p>Cargando...</p>';
   contenedor.appendChild(tarjeta);
   const estado = tarjeta.querySelector('p');
 
@@ -19,23 +19,26 @@ export async function renderProgress(contenedor) {
   }
 
   const { stats, attempts } = progreso;
+  const mejor = attempts.reduce((max, a) => Math.max(max, Math.round((a.score / a.total) * 100)), 0);
   const resumen = document.createElement('div');
   resumen.className = 'stats';
   resumen.innerHTML = `
-    <div class="stat"><strong>${stats.attempts}</strong><span>quizzes hechos</span></div>
-    <div class="stat"><strong>${stats.average_percent}%</strong><span>promedio</span></div>
+    <div class="stat"><strong>${Number(stats.attempts)}</strong><span>Cuestionarios realizados</span></div>
+    <div class="stat"><strong>${Number(stats.average_percent)}%</strong><span>Nota promedio</span></div>
+    <div class="stat"><strong>${attempts.length ? mejor + '%' : '—'}</strong><span>Mejor nota</span></div>
   `;
   estado.replaceWith(resumen);
 
   if (attempts.length === 0) {
     const vacio = document.createElement('p');
-    vacio.textContent = 'Todavía no has hecho ningún quiz.';
+    vacio.className = 'vacio';
+    vacio.textContent = 'Todavía no se ha realizado ningún cuestionario.';
     tarjeta.appendChild(vacio);
     return;
   }
 
   const tabla = document.createElement('table');
-  tabla.innerHTML = '<thead><tr><th>Fecha</th><th>Apuntes</th><th>Nota</th></tr></thead>';
+  tabla.innerHTML = '<thead><tr><th>Fecha</th><th>Apuntes</th><th>Resultado</th></tr></thead>';
   const cuerpo = document.createElement('tbody');
   attempts.forEach((intento) => {
     const fila = document.createElement('tr');
@@ -51,8 +54,19 @@ export async function renderProgress(contenedor) {
 
     const nota = document.createElement('td');
     const porcentaje = Math.round((intento.score / intento.total) * 100);
-    nota.textContent = intento.score + '/' + intento.total + ' (' + porcentaje + '%)';
     nota.className = porcentaje >= 70 ? 'ok' : 'error';
+    const barra = document.createElement('div');
+    barra.className = 'barra';
+    const fondo = document.createElement('div');
+    fondo.className = 'barra-fondo';
+    const relleno = document.createElement('div');
+    relleno.className = 'barra-relleno';
+    relleno.style.width = porcentaje + '%';
+    fondo.appendChild(relleno);
+    const cifra = document.createElement('span');
+    cifra.textContent = intento.score + '/' + intento.total + ' (' + porcentaje + '%)';
+    barra.append(fondo, cifra);
+    nota.appendChild(barra);
 
     fila.append(fecha, apuntes, nota);
     cuerpo.appendChild(fila);

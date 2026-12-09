@@ -22,7 +22,7 @@ export async function renderSummary(contenedor, documentId) {
 
   function pintar(resumen) {
     if (!resumen) {
-      texto.textContent = 'Estos apuntes todavía no tienen resumen.';
+      texto.textContent = 'Aún no se ha generado un resumen para estos apuntes.';
       detalle.textContent = '';
       boton.textContent = 'Generar resumen';
       return;
