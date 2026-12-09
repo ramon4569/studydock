@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/). Cada versión es una línea base (LB) registrada en [`docs/configuracion/lineas-base.md`](docs/configuracion/lineas-base.md) y aprobada por RFC.
 
-## [1.1.0] - 2026-12-07 · LB-3 (Entrega final)
+## [1.1.0] - 2026-12-09 · LB-3 (Entrega final)
 Cambio aprobado: [RFC-0008](docs/rfcs/0008-cierre-del-proyecto-v1.1.0.md).
 
 ### Añadido

@@ -6,7 +6,7 @@
 | Asignatura | Gestión de Configuración y DevOps · Opción 1 |
 | Equipo | Ramón E. (infraestructura, DevOps y CI/CD), Dubenny (backend e IA), Jonh (frontend y documentación) |
 | Repositorio | https://github.com/ramon4569/studydock |
-| Periodo | 25/11/2026 – 07/12/2026 (4 semanas de entregas) |
+| Periodo | 25/11/2026 – 09/12/2026 (4 semanas de entregas) |
 | Versión final | `v1.1.0` (LB-3) |
 
 ## 1. Objetivo y alcance
@@ -64,7 +64,7 @@ Ningún cambio entra al repositorio sin un RFC aceptado (RFC-0005):
 | 0005 | Trazabilidad PR ↔ RFC y líneas base | Implementado | #3, #4, #7, #26 |
 | 0006 | Contrato de la API REST y vistas del frontend | Implementado | #10, #24 |
 | 0007 | Política de actualización de dependencias | Implementado | #22, #23 |
-| 0008 | Cierre: interfaz final, documentación y LB-3 | Implementado | PR de cierre (ver `lineas-base.md`) |
+| 0008 | Cierre: interfaz final, documentación y LB-3 | Implementado | #27 (propuesta), #28 (implementación), #29 (release) |
 
 ### Pull requests
 
@@ -84,7 +84,7 @@ Los cambios aprobados, con su RFC, PR, autor, fecha y la línea base en que entr
 | LB-0 | commit `4b4fead` | Estructura inicial del repositorio | 25/11/2026 |
 | LB-1 | `v0.1.0` | Reglas, Docker Compose de 3 servicios, CI, trazabilidad RFC | 28/11/2026 |
 | LB-2 | `v1.0.0` | Aplicación completa con IA local, release a GHCR, Dependabot | 02/12/2026 |
-| LB-3 | `v1.1.0` | Interfaz final y documentación de entrega | 07/12/2026 |
+| LB-3 | `v1.1.0` | Interfaz final y documentación de entrega | 09/12/2026 |
 
 Cada línea base se crea con un PR `develop → main` con 2 aprobaciones, un tag anotado y un release en GitHub. El tag dispara `release.yml`, que publica las imágenes `backend` y `frontend` con la versión y `latest`. Las líneas base publicadas no se modifican: por eso el cierre se publicó como `v1.1.0` en lugar de rehacer `v1.0.0`.
 

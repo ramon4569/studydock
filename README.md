@@ -129,7 +129,7 @@ Una línea base es una versión aprobada y congelada en `main`. Solo cambia medi
 | LB-0 | — (commit `4b4fead`) | Estructura inicial del proyecto | 25/11/2026 | Superada |
 | LB-1 | [`v0.1.0`](https://github.com/ramon4569/studydock/releases/tag/v0.1.0) | Entrega 1: repositorio y reglas, Docker Compose (db, backend, frontend), CI, página de estado. RFC 0001, 0003, 0004 y 0005 (PR #1–#4) | 28/11/2026 | Superada |
 | LB-2 | [`v1.0.0`](https://github.com/ramon4569/studydock/releases/tag/v1.0.0) | Entrega 2: Ollama como 5.º contenedor, resumen y quiz con IA, historial y progreso, imágenes en GitHub Container Registry, Dependabot. RFC 0001 a 0007 (PR #6–#25) | Creada el 02/12/2026 · entregada el 05/12/2026 | Superada |
-| LB-3 | [`v1.1.0`](https://github.com/ramon4569/studydock/releases/tag/v1.1.0) | Entrega final: interfaz rediseñada, guía de instalación, historial de versiones, evidencias de pruebas e informe final de GC. RFC-0008 | 07/12/2026 | **Vigente** |
+| LB-3 | [`v1.1.0`](https://github.com/ramon4569/studydock/releases/tag/v1.1.0) | Entrega final: interfaz rediseñada, guía de instalación, historial de versiones, evidencias de pruebas e informe final de GC. RFC-0008 | 09/12/2026 | **Vigente** |
 
 Versionado semántico: `v0.x.y` durante el desarrollo, `v1.0.0` en la primera versión completa y `v1.1.0` para las mejoras compatibles del cierre. Las líneas base publicadas no se rehacen.
 
